@@ -2,6 +2,13 @@
 
 MCP server for inter-tab communication between Claude Code sessions. Send messages, broadcast updates, and coordinate work across multiple tabs through a shared file-based queue.
 
+## Demo
+
+![demo](docs/demo.gif)
+
+<!-- Record a short screen capture of a real session and save it to
+     docs/demo.gif. Until then this image renders as broken. -->
+
 ## How it works
 
 Sessions register with a name, then send and read messages through a shared JSON file at `~/.claude/relay/`. Messages auto-expire after 1 hour.
