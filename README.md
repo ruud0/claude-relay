@@ -48,14 +48,14 @@ Add to your Claude Code MCP config (`~/.claude/settings.json`):
 **Tab 1:**
 ```
 > register as "frontend"
-> send "backend" "API endpoint /users returns 500 — are you seeing this?"
+> send "backend" "API endpoint /users returns 500. Are you seeing this?"
 ```
 
 **Tab 2:**
 ```
 > register as "backend"
 > read messages
-> send "frontend" "Fixed — was a missing env var. Restart the dev server."
+> send "frontend" "Fixed, it was a missing env var. Restart the dev server."
 ```
 
 **Broadcast:**
@@ -66,6 +66,6 @@ Add to your Claude Code MCP config (`~/.claude/settings.json`):
 ## Architecture
 
 - File-based queue at `~/.claude/relay/messages.json`
-- No daemon, no sockets — each MCP call reads/writes the file directly
+- No daemon and no sockets; each MCP call reads/writes the file directly
 - Messages are pruned after 1 hour to prevent unbounded growth
 - Read tracking per-session so messages only show as "new" once
